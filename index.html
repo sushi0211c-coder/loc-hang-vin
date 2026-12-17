@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lọc hàng Vin</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b21218">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Lọc hàng Vin">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html, body { margin:0; padding:0; height:100%; background:#b21218; overflow:hidden; }
+  body { padding-top: env(safe-area-inset-top); box-sizing:border-box; }
+  #app { border:0; width:100%; height:100%; display:block; background:#b21218; }
+  #splash { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center;
+            justify-content:center; background:#b21218; color:#f4c430;
+            font:600 17px -apple-system, "Segoe UI", Roboto, Arial, sans-serif; transition:opacity .4s; }
+  #splash img { width:96px; height:96px; border-radius:22px; margin-bottom:16px; }
+  #splash.hide { opacity:0; pointer-events:none; }
+  #offline { display:none; position:fixed; inset:0; background:#b21218; color:#f4c430;
+             font:16px -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+             align-items:center; justify-content:center; text-align:center; padding:24px; }
+  #offline button { margin-top:16px; background:#f4c430; color:#b21218; border:0; border-radius:10px;
+                    padding:10px 22px; font-weight:700; font-size:16px; }
+</style>
+</head>
+<body>
+<div id="splash"><img src="icon-192.png" alt=""><div>Đang mở Lọc hàng Vin…</div></div>
+<div id="offline"><div>Không có mạng.<br>Kiểm tra wifi/4G rồi thử lại.<br><button onclick="location.reload()">Thử lại</button></div></div>
+<iframe id="app"
+  src="https://script.google.com/macros/s/AKfycby3_VeF95Xx4TYEPN4eEOTmGMEZ1F5Rfvq_e5W78o8ZR8CG_gkAn9Y9peHjYbZYythieA/exec"
+  allow="clipboard-read; clipboard-write; fullscreen"
+  referrerpolicy="no-referrer-when-downgrade"></iframe>
+<script>
+  var f = document.getElementById('app'), s = document.getElementById('splash');
+  f.addEventListener('load', function(){ s.classList.add('hide'); });
+  setTimeout(function(){ s.classList.add('hide'); }, 12000);
+  if (!navigator.onLine) document.getElementById('offline').style.display = 'flex';
+  window.addEventListener('online', function(){ location.reload(); });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
+</script>
+</body>
+</html>
