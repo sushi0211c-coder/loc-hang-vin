@@ -1,6 +1,6 @@
 {
-  "name": "THP - Lọc hàng Vin",
-  "short_name": "Lọc hàng Vin",
+  "name": "THP - Bảng hàng",
+  "short_name": "THP - Bảng hàng",
   "id": "./",
   "start_url": "./",
   "scope": "./",
