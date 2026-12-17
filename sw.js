@@ -1,6 +1,6 @@
 // Vỏ app: chỉ lưu sẵn trang vỏ + icon để mở nhanh. Dữ liệu app luôn lấy mới từ Google.
-const CACHE = 'vo-app-v1';
-const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
+const CACHE = 'vo-app-v2';
+const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192-v2.png', 'icon-512-v2.png', 'apple-touch-icon-v2.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)));
