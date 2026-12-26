@@ -6,7 +6,7 @@
   "scope": "./",
   "display": "standalone",
   "display_override": ["standalone"],
-  "orientation": "portrait",
+  "orientation": "any",
   "background_color": "#b21218",
   "theme_color": "#b21218",
   "lang": "vi",
