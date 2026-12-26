@@ -40,8 +40,25 @@
   var f = document.getElementById('app'), s = document.getElementById('splash');
   f.addEventListener('load', function(){ s.classList.add('hide'); });
   setTimeout(function(){ s.classList.add('hide'); }, 12000);
-  if (!navigator.onLine) document.getElementById('offline').style.display = 'flex';
-  window.addEventListener('online', function(){ location.reload(); });
+  // Chỉ tải lại khi đang hiện màn "Không có mạng"; mạng chập chờn lúc đang dùng thì để yên, app không bị mở lại từ đầu
+  var off = document.getElementById('offline');
+  if (!navigator.onLine) off.style.display = 'flex';
+  window.addEventListener('online', function(){ if (off.style.display === 'flex') location.reload(); });
+
+  // Giữ hộ phiên đăng nhập + mã máy cho app nhúng (iPhone xóa bộ nhớ của app nhúng mỗi lần đóng).
+  // Chỉ trả lời khung app nằm trong chính trang này và chạy trên máy chủ Google.
+  var KHO = 'thp_giu_ho';
+  function doc(){ try { return JSON.parse(localStorage.getItem(KHO)) || {}; } catch (e) { return {}; } }
+  function ghi(o){ try { localStorage.setItem(KHO, JSON.stringify(o)); } catch (e) {} }
+  function trongKhung(w){ for (var i = 0; i < 8 && w; i++) { if (w === f.contentWindow) return true; if (w === w.parent) return false; w = w.parent; } return false; }
+  window.addEventListener('message', function(e){
+    var d = e.data;
+    if (!d || d.thp !== 1 || !/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/.test(e.origin) || !trongKhung(e.source)) return;
+    var o = doc();
+    if (d.viec === 'hoi') e.source.postMessage({ thp: 1, viec: 'tra', phien: o.phien || '', may: o.may || '', email: o.email || '' }, e.origin);
+    else if (d.viec === 'luu') ghi({ phien: String(d.phien || '').slice(0, 200), may: String(d.may || '').slice(0, 64), email: String(d.email || '').slice(0, 120) });
+    else if (d.viec === 'xoa' && (!d.phien || d.phien === o.phien)) { o.phien = ''; ghi(o); }
+  });
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function(){});
 </script>
 </body>
